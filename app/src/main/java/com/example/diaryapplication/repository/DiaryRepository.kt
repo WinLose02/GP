@@ -127,11 +127,17 @@ class DiaryRepository {
     // ESP32 읽기 전용
     suspend fun saveEmotionToRTDB(finalEmotion: String) {
         val uid = FirebaseAuth.getInstance().currentUser?.uid ?: return
+        val today = java.time.LocalDate.now().toString()
+
+        val data = mapOf(
+            "final_emotion" to finalEmotion,
+            "date" to today
+        )
+
         FirebaseDatabase.getInstance().reference
             .child("emotion_latest")
             .child(uid)
-            .child("final_emotion")
-            .setValue(finalEmotion)
+            .setValue(data)
             .await()
     }
 
